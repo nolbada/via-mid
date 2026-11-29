@@ -2,25 +2,36 @@
 var W=window.YYW,app=document.getElementById('app');
 function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
-function en(h){return '<span lang="en" translate="no">'+esc(h)+'</span>'}
-var mode='all',open={},shown={};
-function render(){
- app.innerHTML='';
- var b=el('div','bar');var a=el('a','pill','‹ 원문');a.href='won.html';b.appendChild(a);app.appendChild(b);
- app.appendChild(el('div','hh','<b>8과 영영 뜻풀이</b><small>'+W.length+'단어</small>'));
- var ch=el('div','xch');
- [['all','전체 보기'],['hk','뜻 가리기'],['he','영영풀이 가리기']].forEach(function(m){
-  var x=el('button',mode===m[0]?'on':'',m[1]);x.type='button';x.onclick=function(){mode=m[0];shown={};render()};ch.appendChild(x)});
- app.appendChild(ch);
- W.forEach(function(w,i){
-  var hideK=mode==='hk'&&!shown[i+'k'],hideE=mode==='he'&&!shown[i+'e'];
-  var h='<div class="wt"><b lang="en" translate="no">'+esc(w.w)+'</b><small lang="en" translate="no">'+esc(w.pos)+'</small></div>';
-  h+=hideK?'<div class="zph" data-k="'+i+'k">뜻</div>':'<div class="zwk">'+esc(w.ko)+'</div>';
-  h+=hideE?'<div class="zph" data-k="'+i+'e">영영풀이</div>':'<div class="we">'+en(w.en)+'<div class="zko">'+esc(w.enko)+'</div></div>';
-  h+='<div class="wx">'+en(w.ex)+'<div class="zko">'+esc(w.exko)+'</div></div>';
-  var c=el('div','wc',h);app.appendChild(c)});
- app.onclick=function(e){var p=e.target.closest&&e.target.closest('.zph');if(!p)return;shown[p.getAttribute('data-k')]=1;var y=window.scrollY;render();window.scrollTo(0,y)};
- var l=el('a','zlk','목록으로');l.href='yy.html';app.appendChild(l);
- app.appendChild(el('div','foot','비타민 영어클리닉 · 운동중'+'2'))}
-render();
+var T=[['k','뜻'],['e','영영풀이'],['n','영영풀이 해석'],['x','예문 해석']];
+var st={};
+function item(i,t,label,html,cls){
+ var on=st[i+t];
+ if(!on)return '<div class="zph" data-i="'+i+'" data-t="'+t+'">'+label+'</div>';
+ return '<div class="'+cls+'" data-i="'+i+'" data-t="'+t+'">'+html+'</div>'}
+function card(i){
+ var w=W[i],h='<div class="wt" data-i="'+i+'" data-t="w"><b lang="en" translate="no">'+esc(w.w)+'</b><small lang="en" translate="no">'+esc(w.pos)+'</small></div>';
+ h+=item(i,'k','뜻',esc(w.ko),'zwk');
+ h+=item(i,'e','영영풀이','<span lang="en" translate="no">'+esc(w.en)+'</span>','we');
+ h+=item(i,'n','영영풀이 해석',esc(w.enko),'zko zk2');
+ h+='<div class="wx"><span lang="en" translate="no">'+esc(w.ex)+'</span></div>';
+ h+=item(i,'x','예문 해석',esc(w.exko),'zko zk2');
+ return h}
+function setAll(v){W.forEach(function(w,i){T.forEach(function(t){st[i+t[0]]=v})})}
+function redraw(i){var c=document.getElementById('wc'+i);c.innerHTML=card(i)}
+var b=el('div','bar');var a=el('a','pill','‹ 원문');a.href='won.html';b.appendChild(a);app.appendChild(b);
+app.appendChild(el('div','hh','<b>8과 영영 뜻풀이</b><small>'+W.length+'단어</small>'));
+var ch=el('div','xch');
+[['전체 보기',true],['전체 가리기',false]].forEach(function(m){
+ var x=el('button','',m[0]);x.type='button';
+ x.onclick=function(){setAll(m[1]);W.forEach(function(w,i){redraw(i)})};ch.appendChild(x)});
+app.appendChild(ch);
+W.forEach(function(w,i){var c=el('div','wc',card(i));c.id='wc'+i;app.appendChild(c)});
+app.addEventListener('click',function(e){
+ var p=e.target.closest&&e.target.closest('[data-t]');if(!p)return;
+ var i=+p.getAttribute('data-i'),t=p.getAttribute('data-t');
+ if(t==='w'){var all=T.every(function(x){return st[i+x[0]]});T.forEach(function(x){st[i+x[0]]=!all})}
+ else st[i+t]=!st[i+t];
+ redraw(i)});
+var l=el('a','zlk','목록으로');l.href='yy.html';app.appendChild(l);
+app.appendChild(el('div','foot','비타민 영어클리닉 · 운동중'+'2'));
 })();
