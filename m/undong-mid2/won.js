@@ -16,6 +16,10 @@ function foot(){return el('div','foot','비타민 영어클리닉 · 운동중2'
 function back(href,label){var d=el('div','top');var a=el('a','pill','‹ '+(label||'목록'));a.href=href||'won.html';d.appendChild(a);return d}
 function secRange(s){return s.sents[0].n+'~'+s.sents[s.sents.length-1].n+'번'}
 
+function yuKeep(t){try{var ss=app.querySelectorAll('summary'),d=null;for(var i=0;i<ss.length;i++)if(ss[i].textContent===t)d=ss[i].parentNode;if(!d)return;
+ d.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a.row')){try{sessionStorage.setItem('yuOpen','1')}catch(x){}}});
+ var on=location.hash==='#yu';try{if(sessionStorage.getItem('yuOpen')){on=true;sessionStorage.removeItem('yuOpen')}}catch(x){}
+ if(on){d.open=true;setTimeout(function(){d.scrollIntoView({block:'start'})},0)}}catch(x){}}
 /* ---------- 목록 ---------- */
 function pageWon(){
  var h='';
@@ -26,6 +30,7 @@ function pageWon(){
  h+=acc('바꿔치기 감별',false,lrow('bf.html?u=7','교과서 7과 바꿔치기 감별','매번 다른 문제')+lrow('bf.html?u=8','교과서 8과 바꿔치기 감별','매번 다른 문제'));
  h+=acc('한 판 승부',false,[7,8].map(function(u){return lrow('hp.html?u='+u,u+'과 어법선택','양자택일 · 2판')+lrow('sd.html?u='+u+'&m=ko',u+'과 한글 순서배열','4지문')+lrow('sd.html?u='+u+'&m=en&l=1',u+'과 영어 순서배열 1단계','덩어리')+lrow('sd.html?u='+u+'&m=en&l=2',u+'과 영어 순서배열 2단계','문장')}).join(''));
  app.innerHTML=h;
+ yuKeep('운동중 유인물');
  app.appendChild(foot());tabs()}
 
 /* ---------- 답안지 목록 ---------- */
