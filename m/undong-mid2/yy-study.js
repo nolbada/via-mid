@@ -18,7 +18,7 @@ function card(i){
  return h}
 function setAll(v){W.forEach(function(w,i){T.forEach(function(t){st[i+t[0]]=v})})}
 function redraw(i){var c=document.getElementById('wc'+i);c.innerHTML=card(i)}
-var b=el('div','bar');var a=el('a','pill','‹ 원문');a.href='won.html';b.appendChild(a);app.appendChild(b);
+var b=el('div','bar');var a=el('a','pill','‹ 원문');a.href='won.html#yu';b.appendChild(a);app.appendChild(b);
 app.appendChild(el('div','hh','<b>'+esc(CG.title||'8과 영영 뜻풀이')+'</b><small>'+W.length+'단어</small>'));
 var ch=el('div','xch');
 [['전체 보기',true],['전체 가리기',false]].forEach(function(m){
