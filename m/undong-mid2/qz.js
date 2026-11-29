@@ -1,7 +1,7 @@
 (function(){
 var CF=window.QZ,app=document.getElementById('app');
 if(!CF||!app)return;
-var PF='udm2:'+CF.id+':',PER=CF.per,N=Math.ceil(CF.q.length/PER),Q=CF.q;
+var SCN=CF.school||'운동중2',PF=(CF.pf||'udm2:')+CF.id+':',PER=CF.per,N=Math.ceil(CF.q.length/PER),Q=CF.q;
 var NO=['①','②','③','④','⑤'];
 var QS=location.search;
 function gp(k){var m=new RegExp('[?&]'+k+'=([^&]*)').exec(QS);return m?m[1]:''}
@@ -17,7 +17,7 @@ function done(n){var s=ld(n),c=0;rq(n).forEach(function(g,k){if(s.a[k]!=null)c++
 function score(n){var s=ld(n),c=0;rq(n).forEach(function(g,k){if(s.a[k]!=null&&s.a[k]===Q[g].a)c++});return c}
 function wrongList(){var w=[];for(var n=1;n<=N;n++){var s=ld(n);rq(n).forEach(function(g,k){if(s.a[k]!=null&&s.a[k]!==Q[g].a)w.push({g:g,p:s.a[k]})})}return w}
 function bar(href,label,right){var d=el('div','bar');var a=el('a','pill','‹ '+label);a.href=href;d.appendChild(a);if(right)d.appendChild(el('span','pr',right));return d}
-function foot(href,label){var a=el('a','zlk',label);a.href=href;app.appendChild(a);app.appendChild(el('div','foot','비타민 영어클리닉 · 운동중'+'2'))}
+function foot(href,label){var a=el('a','zlk',label);a.href=href;app.appendChild(a);app.appendChild(el('div','foot','비타민 영어클리닉 · '+esc(SCN)))}
 function top(){window.scrollTo(0,0)}
 
 /* 문제 본문 */
@@ -47,7 +47,7 @@ function card(q,p,full){
  h+='<div class="sh">보기 풀이</div>';
  q.o.forEach(function(o,i){
   var cl=i===q.a?' zok':(i===p?' zpk':'');
-  h+='<div class="oc'+cl+'"><div class="zt">'+'<span>'+NO[i]+'</span><span lang="en" translate="no">'+o.h+'</span>'+(i===q.a?'<i>정답</i>':(i===p?'<i>내가 고름</i>':''))+'</div>'+(o.ko?'<div class="zk">'+esc(o.ko)+'</div>':'')+'<div class="r">'+esc(o.r)+'</div></div>'});
+  h+='<div class="oc'+cl+'"><div class="zt">'+'<span>'+NO[i]+'</span><span lang="en" translate="no">'+o.h+'</span>'+(i===q.a?'<i>정답'+(i===p?' · 내가 고름':'')+'</i>':(i===p?'<i>내가 고름</i>':''))+'</div>'+(o.ko?'<div class="zk">'+esc(o.ko)+'</div>':'')+'<div class="r">'+esc(o.r)+'</div></div>'});
  h+=pits(q,p);
  return h}
 
@@ -68,7 +68,7 @@ function viewHome(){
   r.href=location.pathname+'?r='+n;app.appendChild(r)})(n)}
  var wl=wrongList();
  if(wl.length){var w=el('a','hrow','<span><b>틀린 문제</b><small>처음 풀었을 때 틀린 문제</small></span><em class="x">'+wl.length+'문제</em>');w.href=location.pathname+'?w=1';app.appendChild(w)}
- app.appendChild(el('div','foot','비타민 영어클리닉 · 운동중'+'2'))}
+ app.appendChild(el('div','foot','비타민 영어클리닉 · '+esc(SCN)))}
 
 /* 풀기: list=[{g,p?}] rec=기록 여부 */
 function play(list,opt){
@@ -88,8 +88,7 @@ function play(list,opt){
    var i=+b.getAttribute('data-i');ops.className='ops lock';
    ans[cur]=i;
    if(rec){var k=g-(n-1)*PER;if(s.a[k]==null){s.a[k]=i;sv(n,s)}}
-   if(i===q.a){b.className='op good';setTimeout(function(){cur++;show();top()},700);return}
-   b.className='op bad';ops.children[q.a].className='op good';
+   if(i===q.a){b.className='op good'}else{b.className='op bad';ops.children[q.a].className='op good'}
    ops.className='ops lock rvv';
    slot.innerHTML=card(q,i);
    var nb=el('button','znx',cur+1>=list.length?'마치기':'다음 문제');nb.type='button';
