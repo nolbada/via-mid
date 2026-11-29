@@ -57,3 +57,4 @@
 .qz .we{font-size:16px;line-height:1.55;font-weight:600;margin:4px 0;padding:6px 10px;border-left:4px solid var(--pri);background:var(--priL);border-radius:0 8px 8px 0}
 .qz .wx{font-size:15px;line-height:1.55;margin-top:7px;color:var(--ink)}
 .qz .zph{display:block;margin:5px 0;padding:11px 10px;border:1.5px dashed var(--line);border-radius:10px;text-align:center;color:var(--sub);font-weight:800;font-size:14px;background:var(--bg)}
+.qz .wt{cursor:pointer}.qz .zph,.qz .zwk,.qz .we,.qz .zk2{cursor:pointer}.qz .zk2{margin:4px 0 2px}
