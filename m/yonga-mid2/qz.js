@@ -54,7 +54,7 @@ function card(q,p,full){
 /* 목록 */
 function viewHome(){
  app.innerHTML='';
- var b=bar('won.html','원문');app.appendChild(b);
+ var b=bar('won.html#yu','원문');app.appendChild(b);
  app.appendChild(el('div','hh','<b>'+esc(CF.title)+'</b><small>'+esc(CF.sub)+'</small>'));
  var tot=0,ok=0,nxt=0;
  for(var n=1;n<=N;n++){var d=done(n);tot+=d;ok+=score(n);if(!nxt&&d<rq(n).length)nxt=n}
