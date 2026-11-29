@@ -2,7 +2,7 @@
 var W=window.YYW,app=document.getElementById('app');
 function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
-var T=[['k','뜻'],['e','영영풀이'],['n','영영풀이 해석'],['x','예문 해석']];
+var T=[['k','뜻'],['n','영영풀이 해석'],['x','예문 해석']];
 var st={};
 function item(i,t,label,html,cls){
  var on=st[i+t];
@@ -11,7 +11,7 @@ function item(i,t,label,html,cls){
 function card(i){
  var w=W[i],h='<div class="wt" data-i="'+i+'" data-t="w"><b lang="en" translate="no">'+esc(w.w)+'</b><small lang="en" translate="no">'+esc(w.pos)+'</small></div>';
  h+=item(i,'k','뜻',esc(w.ko),'zwk');
- h+=item(i,'e','영영풀이','<span lang="en" translate="no">'+esc(w.en)+'</span>','we');
+ h+='<div class="we"><span lang="en" translate="no">'+esc(w.en)+'</span></div>';
  h+=item(i,'n','영영풀이 해석',esc(w.enko),'zko zk2');
  h+='<div class="wx"><span lang="en" translate="no">'+esc(w.ex)+'</span></div>';
  h+=item(i,'x','예문 해석',esc(w.exko),'zko zk2');
