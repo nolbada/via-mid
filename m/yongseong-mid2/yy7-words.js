@@ -1,0 +1,22 @@
+window.YYW=[
+{"id":"beard","w":"beard","pos":"n.","ko":"턱수염","en":"facial hair on the chin and cheeks","enko":"턱과 뺨에 나는 털","ex":"Santa Claus is famous for his long white beard.","exko":"산타클로스는 길고 하얀 수염으로 유명하다."},
+{"id":"beat","w":"beat","pos":"v.","ko":"(심장이) 뛰다","en":"to make a regular sound or movement","enko":"규칙적인 소리나 움직임을 만들다","ex":"My heart beats fast when I run.","exko":"내가 달릴 때 내 심장은 빠르게 뛴다."},
+{"id":"breathe","w":"breathe","pos":"v.","ko":"숨을 쉬다, 호흡하다","en":"to take air into your body and let it out again through your nose or mouth","enko":"코나 입을 통해 공기를 몸속으로 들이마셨다가 다시 내보내다","ex":"She was so scared that she couldn't breathe.","exko":"그녀는 너무 무서워서 숨을 쉴 수 없었다."},
+{"id":"clear","w":"clear","pos":"adj.","ko":"투명한, 맑은","en":"easy to see through or clean","enko":"속이 잘 들여다보이거나 깨끗한","ex":"The lake water is very clear.","exko":"그 호수 물은 매우 맑다."},
+{"id":"cover","w":"cover","pos":"v.","ko":"덮다","en":"to put something over another thing so that it is hidden","enko":"무언가를 다른 것 위에 올려 그것이 가려지게 하다","ex":"The snow covers the tree.","exko":"눈이 그 나무를 덮는다."},
+{"id":"disappear","w":"disappear","pos":"v.","ko":"사라지다","en":"to become impossible to see or find","enko":"보거나 찾는 것이 불가능해지다","ex":"The sun disappeared behind the clouds.","exko":"태양이 구름 뒤로 사라졌다."},
+{"id":"fat","w":"fat","pos":"n.","ko":"지방","en":"the thing under the skin of humans and animals that stores energy","enko":"사람과 동물의 피부 아래에서 에너지를 저장하는 것","ex":"A seal's fat helps it float in water.","exko":"물개의 지방은 그것이 물에 뜨도록 돕는다."},
+{"id":"freezing","w":"freezing","pos":"adj.","ko":"몹시 추운","en":"very cold","enko":"매우 추운","ex":"We stayed home because the weather was freezing.","exko":"날씨가 몹시 추웠기 때문에 우리는 집에 머물렀다."},
+{"id":"fur","w":"fur","pos":"n.","ko":"털","en":"the hair that grows on some animals and keeps them warm","enko":"일부 동물에게 자라서 그들을 따뜻하게 해 주는 털","ex":"The cat has soft gray fur.","exko":"그 고양이는 부드러운 회색 털을 가지고 있다."},
+{"id":"heat","w":"heat","pos":"n.","ko":"열기, 열","en":"a condition or feeling of being hot","enko":"뜨거운 상태나 느낌","ex":"I felt the heat from the fire.","exko":"나는 불에서 열기를 느꼈다."},
+{"id":"icy","w":"icy","pos":"adj.","ko":"얼음같이 찬","en":"very cold or like ice","enko":"매우 차갑거나 얼음 같은","ex":"Mom's hands were icy cold.","exko":"엄마의 손은 얼음같이 차가웠다."},
+{"id":"lose","w":"lose","pos":"v.","ko":"잃다, 잃어버리다","en":"to stop having something; to have something taken away","enko":"무언가를 더 이상 갖지 못하게 되다; 무언가를 빼앗기다","ex":"Some animals lose heat through their skin.","exko":"어떤 동물들은 피부를 통해 열을 잃는다."},
+{"id":"reach","w":"reach","pos":"v.","ko":"닿다, 도달하다","en":"to touch something by moving toward it","enko":"무언가를 향해 움직여서 그것에 닿다","ex":"I can't reach the top shelf.","exko":"나는 맨 위 선반에 닿을 수 없다."},
+{"id":"scarf","w":"scarf","pos":"n.","ko":"목도리, 스카프","en":"a piece of cloth that you wear around the neck","enko":"목에 두르는 천 조각","ex":"She wrapped a scarf around her neck.","exko":"그녀는 목에 목도리를 둘렀다."},
+{"id":"secret","w":"secret","pos":"n.","ko":"비밀","en":"a piece of information that is kept hidden","enko":"숨겨져 있는 정보","ex":"Don't tell anybody. This is a secret between us.","exko":"아무에게도 말하지 마. 이것은 우리 사이의 비밀이다."},
+{"id":"study","w":"study","pos":"n.","ko":"연구","en":"the act of learning carefully about something","enko":"무언가에 대해 주의 깊게 알아보는 일","ex":"The study shows that exercise is good for mental health.","exko":"그 연구는 운동이 정신 건강에 좋다는 것을 보여 준다."},
+{"id":"sunlight","w":"sunlight","pos":"n.","ko":"햇빛","en":"the light that comes from the sun","enko":"태양에서 오는 빛","ex":"Plants grow well in sunlight.","exko":"식물들은 햇빛 속에서 잘 자란다."},
+{"id":"survive","w":"survive","pos":"v.","ko":"살아남다","en":"to continue to live after danger or difficulty","enko":"위험이나 어려움을 겪은 뒤에도 계속 살다","ex":"The bird survived the long winter.","exko":"그 새는 긴 겨울을 이겨 내고 살아남았다."},
+{"id":"tail","w":"tail","pos":"n.","ko":"꼬리","en":"the long part at the back of an animal's body, often used for balance or movement","enko":"동물 몸 뒤쪽의 긴 부분으로, 종종 균형이나 움직임에 쓰인다","ex":"My cat has a long and fluffy tail.","exko":"내 고양이는 길고 복슬복슬한 꼬리를 가지고 있다."},
+{"id":"thick","w":"thick","pos":"adj.","ko":"두꺼운","en":"wide from one side to the other","enko":"한쪽에서 다른 쪽까지 폭이 넓은","ex":"The blanket is soft and thick.","exko":"그 담요는 부드럽고 두껍다."}
+];
