@@ -17,15 +17,20 @@ function back(href,label){var d=el('div','top');var a=el('a','pill','‹ '+(labe
 function secRange(s){return s.sents[0].n+'~'+s.sents[s.sents.length-1].n+'번'}
 
 /* ---------- 목록 ---------- */
+function yuKeep(t){try{var ss=app.querySelectorAll('summary'),d=null;for(var i=0;i<ss.length;i++)if(ss[i].textContent===t)d=ss[i].parentNode;if(!d)return;
+ d.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a.row')){try{sessionStorage.setItem('yuOpen','1')}catch(x){}}});
+ var on=location.hash==='#yu';try{if(sessionStorage.getItem('yuOpen')){on=true;sessionStorage.removeItem('yuOpen')}}catch(x){}
+ if(on){d.open=true;setTimeout(function(){d.scrollIntoView({block:'start'})},0)}}catch(x){}}
 var BC={7:37,8:40};
 function pageWon(){
  var h='';
  APP.lessons.forEach(function(L,i){
   h+=acc('교과서 '+L.u+'과',i===0,lrow('jwa.html?u='+L.u,'좌본문 우해석')+lrow('gram.html?u='+L.u,'문법 설명')+(BC[L.u]?lrow('bc'+L.u+'.html','문장 성분 연습','문장 '+BC[L.u]+'개'):''))});
+ h+=acc('용성중 유인물',false,lrow('yy7.html?v=w','7과 영영 뜻풀이','7과 단어 20개')+lrow('yy7.html','7과 영영 함정 문제','60문제 · 6회')+lrow('gr7.html','7과 문법 연습','so ~ that · 현재분사/과거분사 · 60문제 · 6회')+lrow('ps7.html','7과 팝송 연습','Speechless · 분사 능동/수동 · 30문제 · 3회'));
  if(window.TKU){h+=acc('7종 특훈 시리즈',false,window.TKU.map(function(u){return lrow('tk.html?u='+u+'&from=won','교과서 '+u+'과 특훈','7가지 유형 · 각 3회')}).join(''))}
   h+=acc('바꿔치기 감별',false,APP.lessons.map(function(L){return lrow('bf.html?u='+L.u,'교과서 '+L.u+'과 바꿔치기 감별','매번 다른 문제')}).join(''));
   h+=acc('한 판 승부',false,[7,8].map(function(u){return lrow('hp.html?u='+u,u+'과 어법선택','양자택일 · 2판')+lrow('sd.html?u='+u+'&m=ko',u+'과 한글 순서배열','지문별')+lrow('sd.html?u='+u+'&m=en&l=1',u+'과 영어 순서배열 1단계','덩어리')+lrow('sd.html?u='+u+'&m=en&l=2',u+'과 영어 순서배열 2단계','문장')}).join(''));
- app.innerHTML=h;
+ app.innerHTML=h;yuKeep('용성중 유인물');
  app.appendChild(foot());tabs()}
 
 /* ---------- 답안지 목록 ---------- */
