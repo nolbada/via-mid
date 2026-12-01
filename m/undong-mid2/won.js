@@ -25,7 +25,7 @@ function pageWon(){
  var h='';
  h+=acc('교과서 7과',true,lrow('jwa.html','좌본문 우해석')+lrow('gram.html','문법 설명')+lrow('https://nolbada.github.io/via/mid/dongah-yun/l7/basic/','문장 성분 연습','기본 · 핵심 문장 26개')+lrow('https://nolbada.github.io/via/mid/dongah-yun/l7/adv/','문장 성분 연습','심화 · 핵심 문장 26개'));
  h+=acc('교과서 8과',false,lrow('jwa8.html','좌본문 우해석')+lrow('gram8.html','문법 설명'));
- h+=acc('운동중 유인물',false,lrow('yy.html?v=w','영영 뜻풀이','8과 단어 31개')+lrow('yy.html','영영 함정 문제','60문제 · 6회')+lrow('gr.html','8과 문법 연습','현재완료 · -thing + 형용사 · 60문제 · 6회'));
+ h+=acc('운동중 유인물',false,lrow('yy7.html?v=w','7과 영영 뜻풀이','7과 단어 19개')+lrow('yy7.html','7과 영영 함정 문제','60문제 · 6회')+lrow('gr7.html','7과 문법 연습','it ~ to부정사 · call + 목적어 + 명사 · 60문제 · 6회')+lrow('yy.html?v=w','8과 영영 뜻풀이','8과 단어 31개')+lrow('yy.html','8과 영영 함정 문제','60문제 · 6회')+lrow('gr.html','8과 문법 연습','현재완료 · -thing + 형용사 · 60문제 · 6회'));
  if(window.TKU){h+=acc('7종 특훈 시리즈',false,window.TKU.map(function(u){return lrow('tk.html?u='+u+'&from=won','교과서 '+u+'과 특훈','7가지 유형 · 각 3회')}).join(''))}
  h+=acc('바꿔치기 감별',false,lrow('bf.html?u=7','교과서 7과 바꿔치기 감별','매번 다른 문제')+lrow('bf.html?u=8','교과서 8과 바꿔치기 감별','매번 다른 문제'));
  h+=acc('한 판 승부',false,[7,8].map(function(u){return lrow('hp.html?u='+u,u+'과 어법선택','양자택일 · 2판')+lrow('sd.html?u='+u+'&m=ko',u+'과 한글 순서배열','4지문')+lrow('sd.html?u='+u+'&m=en&l=1',u+'과 영어 순서배열 1단계','덩어리')+lrow('sd.html?u='+u+'&m=en&l=2',u+'과 영어 순서배열 2단계','문장')}).join(''));
